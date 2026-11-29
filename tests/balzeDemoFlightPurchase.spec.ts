@@ -64,6 +64,6 @@ test("Verify flight purchace scenario", async ({ page }) => {
     await page.locator("#creditCardYear").fill("2026");
     await page.locator("#nameOnCard").fill("Prashant More");
     await page.locator("input[value='Purchase Flight']").click();
-    const confirmationHeader:Locator=await page.locator("h1");
+    const confirmationHeader:Locator=page.locator("h1");
     await expect(confirmationHeader).toHaveText("Thank you for your purchase today!");
 });
