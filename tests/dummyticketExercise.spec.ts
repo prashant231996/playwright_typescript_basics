@@ -6,9 +6,9 @@ async function selectDepartDate(page:Page,noOfDaysFromToday:number) {
     const nowDate=new Date();
     const isNextMonth:boolean=targetDate.getMonth() !== nowDate.getMonth();
     const isNextYear:boolean=targetDate.getFullYear() !== nowDate.getFullYear();
-    const departOnDropDown:Locator=page.locator("#departon");
-    await expect(departOnDropDown).toBeVisible();
-    await departOnDropDown.click();
+    const departDatePicker:Locator=page.locator("#departon");
+    await expect(departDatePicker).toBeVisible();
+    await departDatePicker.click();
     const selectMonthDropdown:Locator=page.locator("select[aria-label='Select month']");
     const selectYearDropdown:Locator=page.locator("select[aria-label='Select year']");
     await selectMonthDropdown.selectOption({index:isNextMonth?1:0});
@@ -78,5 +78,19 @@ test("Verify dummy ticket website",async({page})=>
     await toCity.fill("Pune");
     await selectDepartDate(page,7);
     //Fill Delivery Options
+    const purposeOfDummyTicketDropDown:Locator=page.locator("#reasondummy");
+    await purposeOfDummyTicketDropDown.selectOption({label:'Prefer not to say'});
+    const deliveryMethodRadioBtn=page.locator("#deliverymethod_1");
+    await deliveryMethodRadioBtn.click();
+    //Fill Billing details
+    const billingEmail:Locator=page.locator("billing_email");
+    await billingEmail.fill("test@testing.com");
+    const billingCountryDropDown:Locator=page.locator("#billing_country");
+    await billingCountryDropDown.selectOption({value:'CN'});
+    const billingAdress:Locator=page.locator("input#billing_address_1");
+    await billingAdress.fill("Lakshmi Emerald Lohgaon");
+    const billingCity:Locator=page.locator("input#billing_city");
+    await billingCity.fill("Pune");
+
     
 })
