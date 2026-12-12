@@ -39,6 +39,7 @@ test("Verify handling frames and inner frames", async ({ page }) => {
         const childframe = childFrames[0];
         const webAutomationRadioBtn: Locator = childframe.getByLabel("General Web Automation");
         await webAutomationRadioBtn.click();
+        await expect(webAutomationRadioBtn).toBeChecked();
     }
     else {
         console.log("Frame 03 is not available!!");
