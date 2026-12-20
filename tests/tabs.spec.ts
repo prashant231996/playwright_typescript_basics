@@ -22,7 +22,7 @@ test("Handling tabs",async()=>
     const [childPage]=await Promise.all([context.waitForEvent('page'),newTabBtn.click()]); 
 
     //Approch 01==> Using Context ==>Switch between pages and get titles
-    const pages=context.pages(); //return an pages array
+    const pages=context.pages(); //return an array of page
     console.log("Number of pages created "+pages.length);
 
     console.log("Title of 1st page "+await pages[0].title());

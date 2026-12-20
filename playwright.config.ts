@@ -24,6 +24,10 @@ export default defineConfig({
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+  /* To change the timeout globally for all tests (default is 30000 ms/ 30 seconds)  */
+  timeout:60000,
+  /* To apply a longer wait for all expect conditions (default is 5000 ms. 5 seconds)*/
+  expect: { timeout: 10000},
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',

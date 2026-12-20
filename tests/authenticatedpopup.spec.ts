@@ -6,7 +6,7 @@ test("Handling authenticated pop pup", async ({ browser }) => {
     //Handling authenticated windows
     //Approch 01==> Give usernmae & password along with url
     /*
-    SYNTAX==> http://username:password@URL
+    SYNTAX==> https://username:password@URL
     EG: https://admin:admin@the-internet.herokuapp.com/basic_auth
 
     */
