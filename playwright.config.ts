@@ -33,7 +33,18 @@ export default defineConfig({
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    trace: 'on',
+    /* Global screenshots configuration  
+         of ==> Never take scren shot
+         on ==> Take screen shot every time
+         on first failure ==> Only take screen shot on first failures
+         only on failure ==> Take screen shot when test case fail, Even it fail multiple time in retry as well
+    */
+    screenshot: 'on-first-failure',
+    /* Global Video capture configuration
+      retain on failure==> Whenever test case gets failed it will capture video
+    */
+   video:'retain-on-failure'
   },
 
   /* Configure projects for major browsers */
